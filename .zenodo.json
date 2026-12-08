@@ -1,0 +1,46 @@
+{
+  "title": "A quadratic bound for lifting certificate complexity to parity certificate complexity with the OR gadget",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For every Boolean function f, C(f) &le; 2&middot;C<sub>&oplus;</sub>(f&#8728;OR)<sup>2</sup>, and more precisely C(f) &le; (3k<sup>2</sup> &minus; k)/2 with k = C<sub>&oplus;</sub>(f&#8728;OR), where C is certificate complexity, C<sub>&oplus;</sub> is parity certificate complexity and OR is the binary OR gadget. The quadratic bound asked in Question 5.11 of Alekseev, Filmus and Smal, &ldquo;Lifting dichotomies&rdquo; (computational complexity 34:18, 2025), holds with constant 2 (finer constant 3/2). The proof keeps their framework and replaces one lemma (Lemma 5.9) by a linear bound on the minimum weight of a parity certificate. Combined with their separation, the exponent 2 cannot be lowered. The same upper bound with constant 3/2 holds for every gadget that affinely projects to binary OR or AND. No statement is made about decision tree depth or relations. The proofs are on paper only (no formalization); a brute-force verifier checks small instances. Developed with AI assistance and checked by AI models of two families; not peer-reviewed.</p>",
+  "creators": [
+    {
+      "name": "Obuchi, Yuki"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "certificate complexity",
+    "parity certificate complexity",
+    "lifting",
+    "OR gadget",
+    "parity decision trees"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s00037-025-00276-5",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.CCC.2024.9",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://github.com/ObuchiYuki/or-lifting-parity-certificate",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "Y. Alekseev, Y. Filmus, A. V. Smal. Lifting dichotomies. computational complexity 34, article 18 (2025). doi:10.1007/s00037-025-00276-5",
+    "A. Chattopadhyay, N. S. Mande, S. Sanyal, S. Sherif. Lifting to parity decision trees via stifling. ITCS 2023, LIPIcs 251, 33:1-33:20",
+    "Z. Zhang, Y. Shi. On the parity complexity measures of Boolean functions. Theoretical Computer Science 411(26), 2612-2618 (2010)"
+  ],
+  "version": "1.0.0"
+}

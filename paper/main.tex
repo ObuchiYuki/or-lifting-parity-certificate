@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A quadratic bound for lifting certificate complexity to parity certificate complexity with the OR gadget},
+  pdfauthor={Yuki Obuchi},
+  pdfsubject={Certificate complexity versus parity certificate complexity under the OR gadget},
+  pdfkeywords={certificate complexity, parity certificate complexity, lifting, OR gadget, parity decision trees},
+  pdfcreator={LaTeX},
+}
+% Environments numbered exactly as in the source note.
+\newtheorem{innertheorem}{Theorem}
+\newenvironment{theorem}[1]{\renewcommand\theinnertheorem{#1}\innertheorem}{\endinnertheorem}
+\newtheorem{innerlemma}{Lemma}
+\newenvironment{lemma}[1]{\renewcommand\theinnerlemma{#1}\innerlemma}{\endinnerlemma}
+\newtheorem{innercorollary}{Corollary}
+\newenvironment{corollary}[1]{\renewcommand\theinnercorollary{#1}\innercorollary}{\endinnercorollary}
+\newtheorem{innerproposition}{Proposition}
+\newenvironment{proposition}[1]{\renewcommand\theinnerproposition{#1}\innerproposition}{\endinnerproposition}
+\theoremstyle{remark}
+\newtheorem{innerremark}{Remark}
+\newenvironment{remark}[1]{\renewcommand\theinnerremark{#1}\innerremark}{\endinnerremark}
+\newtheorem*{remarkn}{Remark}
+% Notation
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Cx}{C_{\oplus}}
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\AND}{\mathrm{AND}}
+\newcommand{\DT}{\mathrm{DT}}
+\title{A quadratic bound for lifting certificate complexity to parity certificate complexity with the OR gadget}
+\author{Yuki Obuchi}
+\date{Research note, first published 2026-12-08\\ \small \url{https://github.com/ObuchiYuki/or-lifting-parity-certificate}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C(f)$ denote the certificate complexity of a Boolean function $f$, and $\Cx(f\circ\OR)$ the parity certificate complexity of its block composition with the binary OR gadget. Alekseev, Filmus and Smal proved $C(f)=O(\Cx(f\circ\OR)^3)$, exhibited functions $f_m$ with $C(f_m)=m^2$ and $\Cx(f_m\circ\OR)\le 2m$, and asked (Question~5.11 of the journal version) whether the cubic bound can be improved to a quadratic one. We show that for every Boolean function $f$,
+\[
+C(f)\le 2\cdot\Cx(f\circ\OR)^2,
+\]
+and more precisely $C(f)\le(3k^2-k)/2$ with $k=\Cx(f\circ\OR)$. So the quadratic bound asked in Question~5.11 holds with constant~$2$ (and with constant $3/2$ in the finer form). The proof keeps the framework of Alekseev, Filmus and Smal (their minimum weight lemma and their Lemma~5.8 on parity certificates of large minimum weight) and replaces one step: the upper bound $k'+2(k'')^2$ on the minimum weight of a parity certificate of size $k'$ in the presence of a parity certificate of size $k''$ for the opposite value (their Lemma~5.9) is replaced by the linear bound $k'+2\lfloor k''/2\rfloor-1$. Combined with their separation (Theorem~5.5), the exponent~$2$ cannot be lowered. The same upper bound, with constant $3/2$, holds for every gadget that affinely projects to binary OR or to binary AND. We make no statement about decision tree depth or about relations. The proofs were developed with AI assistance and checked by AI models of two families; they are not formalized, and this note has not been peer-reviewed.
+\end{abstract}
+
+\input{body.tex}
+
+\section*{Verification}
+There is no Lean formalization; the proofs are on paper only. The statements and proofs were checked by AI agents: independent adversarial checks by agents of the same model family, and a cross-family check by Gemini (Google); no error was found. No human expert has reviewed the proofs. The accompanying script \texttt{verify.py} checks small instances by brute force (Remark~4.3); it does not check the theorems.
+
+\section*{Acknowledgments}
+The argument was found, and the proofs, the write-up and the verifier were drafted and checked, with the help of AI assistants (Claude by Anthropic; Gemini by Google for an independent cross-family check).
+
+\input{refs.tex}
+
+\vfill
+\noindent\small This note is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). The accompanying code is MIT-licensed.
+\end{document}

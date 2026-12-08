@@ -1,0 +1,257 @@
+\section{Introduction}
+
+\subsection{Definitions}
+
+We follow \cite{AFS}. Throughout, $n\ge1$. For $f\colon\{0,1\}^n\to\{0,1\}$ and a gadget $g\colon\{0,1\}^m\to\{0,1\}$, the block composition is $(f\circ g)(z_1,\dots,z_n):=f(g(z_1),\dots,g(z_n))$ (written $f\diamond g$ in \cite{AFS}). Throughout, $\OR$ is the binary OR. As in \cite{AFS}, $f$ has inputs $x_1,\dots,x_n$ and $f\circ\OR$ has inputs $z_{1,1},z_{1,2},\dots,z_{n,1},z_{n,2}$, where $x_i$ corresponds to $z_{i,1}\vee z_{i,2}$; the two variables $z_{i,1},z_{i,2}$ form \emph{block}~$i$, and each is the \emph{twin} of the other. We write $\OR^n(z):=(z_{1,1}\vee z_{1,2},\dots,z_{n,1}\vee z_{n,2})$, and $Z(x):=\{i\in[n]:x_i=0\}$ for $x\in\{0,1\}^n$.
+
+The following definitions are those of \cite[Sections~2.2 and~5.2]{AFS}, restated in our words.
+\begin{itemize}
+\item \emph{Certificate complexity.} A certificate for an input $x$ of $f$ is a set $S\subseteq[n]$ such that $f(y)=f(x)$ for every $y$ that agrees with $x$ on $S$. $C(f,x)$ is the least size of a certificate for $x$, and $C(f):=\max_x C(f,x)$.
+\item \emph{Parity certificate complexity.} A parity certificate for an input $x$ of $f$ is a set of linear forms, together with their values at $x$, such that $f$ is constant on the affine subspace on which all these forms take these values. $\Cx(f,x)$ is the least number of linear forms in a parity certificate for $x$, and $\Cx(f):=\max_x\Cx(f,x)$.
+\item \emph{Minimum weight} \cite[Definition~5.2]{AFS}. Write a parity certificate as a system $Ax=b$ of affine equations. Its minimum weight is the least Hamming weight of a nonzero vector in the row space of $A$.
+\end{itemize}
+
+\paragraph{Conventions.} The affine subspace defined by a parity certificate for an input contains that input, so it is nonempty. Its size is the number of linear forms; the dimension of its row space is at most its size (the forms may be linearly dependent, for instance after a restriction). For a nonempty affine subspace of $\F^N$ the row space is the annihilator of its direction space, so the dimension $r$ of the row space (the codimension of the subspace) and the minimum weight $W$ depend only on the subspace, not on the system chosen to present it. The minimum weight is the minimum over all nonzero vectors of the row space, not over the listed equations; it is defined when $r\ge1$. A parity certificate \emph{certifies} the value $b$ if the function equals $b$ on its affine subspace.
+
+\paragraph{Restrictions} \cite[Section~2.1]{AFS}. A blockwise partial assignment $\sigma$ to the inputs of $f\circ\OR$ sets, in every block, either both variables or none. $\OR^n(\sigma)$ denotes the partial assignment to $x_1,\dots,x_n$ induced by applying OR to the blocks set by $\sigma$. If $\sigma$ is blockwise and $\tau=\OR^n(\sigma)$, then $(f\circ\OR)|_\sigma=(f|_\tau)\circ\OR$ on the blocks not set by $\sigma$.
+
+\subsection{Results of \cite{AFS}}
+
+The following results are from the journal version of \cite{AFS} (restated; $\diamond$ is written $\circ$).
+\begin{itemize}
+\item \cite[Theorem~5.5]{AFS}. Let $n=m^2$, and let $f_m\colon\{0,1\}^n\to\{0,1\}$ accept an $m\times m$ Boolean matrix if and only if no row has Hamming weight~$1$. Then $C(f_m)=n$ and $\Cx(f_m\circ\OR)\le 2m$.
+\item \cite[Proposition~5.6]{AFS}. If $\DT_\oplus(f\circ\OR)=\Theta(\DT(f))$ for all $f$, then $C(f)=O(\Cx(f\circ\OR)^2)$ for every $f$. (Its proof in \cite{AFS} uses a result of \cite{ZS}.)
+\item \cite[Theorem~5.7]{AFS}. For every $f\colon\{0,1\}^n\to\{0,1\}$, $C(f)=O(\Cx(f\circ\OR)^3)$.
+\item \cite[Question~5.11]{AFS} asks: ``Can we improve this bound from cubic to quadratic''. The question refers to the separation of Theorem~5.5 (in its text the separation is attributed to Proposition~5.6, which is the conditional quadratic upper bound). The same question is repeated in Section~7 (Open problems) of \cite{AFS}, in the form: can one show $C(f)\le O(\Cx(f\circ\OR)^2)$?
+\end{itemize}
+The cubic bound and the question appear with the same content in all versions of \cite{AFS} that we examined: in the three ECCC versions as Question~5.10, in the conference version as an unnumbered question after Theorem~16 (referring to Proposition~15), and in the journal version as Question~5.11.
+
+\subsection{Statements}
+
+\begin{theorem}{1}
+For every $n\ge1$ and every $f\colon\{0,1\}^n\to\{0,1\}$,
+\[
+C(f)\le 2\cdot\Cx(f\circ\OR)^2.
+\]
+\end{theorem}
+
+\begin{theorem}{2}[refinement]
+\begin{enumerate}
+\item[(a)] Let $f\colon\{0,1\}^n\to\{0,1\}$ be non-constant, let $x_0\in\{0,1\}^n$, $b:=f(x_0)$, and let $z\in\{0,1\}^{2n}$ be any input with $\OR^n(z)=x_0$. Put $k_b:=\Cx(f\circ\OR,z)$ and $k_{\neg b}:=\max\{\Cx(f\circ\OR,w):(f\circ\OR)(w)=\neg b\}$. Then
+\[
+C(f,x_0)\le\sum_{j=1}^{k_b}\bigl(j+2\lfloor k_{\neg b}/2\rfloor-1\bigr)=\frac{k_b(k_b+1)}2+k_b\bigl(2\lfloor k_{\neg b}/2\rfloor-1\bigr)\le\frac{k_b(k_b+1)}2+k_b(k_{\neg b}-1).
+\]
+\item[(b)] For every $f\colon\{0,1\}^n\to\{0,1\}$, with $k:=\Cx(f\circ\OR)$,
+\[
+C(f)\le\frac{3k^2-k}2\le\frac32\,k^2\le 2k^2.
+\]
+\end{enumerate}
+\end{theorem}
+
+Theorem~1 follows from Theorem~2(b). We nevertheless give a separate proof of Theorem~1 in Section~\ref{sec:thm1}, because it is the proof of \cite[Theorem~5.7]{AFS} with a single lemma exchanged; Theorem~2 is proved in Section~\ref{sec:thm2} by running the same elimination directly, without the auxiliary parameter.
+
+\begin{corollary}{3}[with {\cite[Theorem~5.5]{AFS}}]
+The conclusion of \cite[Proposition~5.6]{AFS} holds without its hypothesis. For the functions $f_m$ of \cite[Theorem~5.5]{AFS}, $C(f_m)=m^2\ge\Cx(f_m\circ\OR)^2/4$. Hence the exponent~$2$ in Theorem~1 cannot be replaced by a smaller one, and the supremum of $C(f)/\Cx(f\circ\OR)^2$ over non-constant $f$ lies between $1/4$ and $3/2$.
+\end{corollary}
+
+\begin{corollary}{4}[gadgets]
+Let $g\colon\{0,1\}^m\to\{0,1\}$ be a gadget that affinely projects to binary OR or to binary AND (in the sense of \cite[Section~5.4]{AFS}). Then for every $f\colon\{0,1\}^n\to\{0,1\}$,
+\[
+C(f)\le\frac32\cdot\Cx(f\circ g)^2.
+\]
+\end{corollary}
+
+\paragraph{Scope of Corollary~4.} The upper bound covers every gadget that affinely projects to OR or to AND; this includes the gadgets that the proof of \cite[Theorem~5.15]{AFS} places in case~(ii) (non-affine gadgets that are not AND/OR; by \cite[Lemma~5.14]{AFS} they are disjunctions or conjunctions of affine forms) and also the AND/OR gadgets, which that proof places in case~(iii). The complementary statement, that the exponent~$2$ cannot be lowered, is Corollary~3 for $g=\OR$. It must not be read as a statement about every gadget covered by Corollary~4: within the gadgets covered by Corollary~4, the exponent is~$1$ for AND/OR gadgets (Proposition~4.6) and~$2$ for the gadgets of case~(ii) (Corollary~4 and Proposition~4.7).
+
+\subsection{Relation to \cite{AFS}}
+
+The proof of \cite[Theorem~5.7]{AFS} has three ingredients: the minimum weight lemma (Lemma~5.3, applied as Lemma~5.10), Lemma~5.8 (which we call the covering lemma), and an upper bound on the minimum weight of a parity certificate in terms of the sizes of parity certificates for $0$ and~$1$ (Lemma~5.9: at most $k'+2(k'')^2$, where $k'$ is the size of the certificate and $k''$ is the size of a certificate for the opposite value). We use Lemmas~5.3/5.10 and~5.8 as they are and replace Lemma~5.9 by Lemma~2.4 below (at most $k'+2\lfloor k''/2\rfloor-1$). The parameter $K$ in the proof of Theorem~5.7 then becomes $2k$ instead of $k+2k^2+1$.
+
+\section{Three lemmas}
+
+Lemmas~2.2 and~2.3 are statements about affine subspaces of $\F^{2n}$; they do not involve $f$.
+
+\subsection{Lemma 5.8 of \cite{AFS} (the covering lemma)}
+
+\begin{lemma}{2.1}[{\cite[Lemma~5.8]{AFS}}, restated]
+Let $C$ be a parity certificate for $f\circ\OR$ of size $k$ and minimum weight at least $k$. Then there are $k$ indices $i_1,\dots,i_k$ such that for every input $x$ with $x_{i_1}=\dots=x_{i_k}=1$ some input $z$ satisfying $C$ has $\OR^n(z)=x$. In particular, some input $z$ satisfying $C$ has $\OR^n(z)=(1,\dots,1)$.
+\end{lemma}
+
+We use the following variant of its last sentence, with the size replaced by the dimension of the row space (which is at most the size); it does not involve $f$, and we prove it below along the lines of \cite{AFS}: \emph{if $U\subseteq\F^{2m}$ is a nonempty affine subspace whose row space $V$ has dimension $r\ge1$ and minimum weight at least $r$, then some $z\in U$ satisfies $\OR^m(z)=(1,\dots,1)$.}
+
+\begin{proof}[Proof of the variant, following the proof in \cite{AFS}]
+Choose, for $t=1,\dots,r$, a vector $\ell_t\in V$ and a variable $p_t=z_{i_t,j_t}$ such that: $p_t$ is in the support of $\ell_t$; the earlier variables $p_1,\dots,p_{t-1}$ are not in the support of $\ell_t$; and the block $i_t$ is different from $i_1,\dots,i_{t-1}$. This is possible: the vectors of $V$ that vanish on $p_1,\dots,p_{t-1}$ form a subspace of dimension at least $r-(t-1)\ge1$; a nonzero vector $\ell_t$ in it has weight at least $r>t-1$; its support avoids $p_1,\dots,p_{t-1}$, and inside the blocks $i_1,\dots,i_{t-1}$ only the $t-1$ twins of $p_1,\dots,p_{t-1}$ remain, so the support contains a variable $p_t$ of a new block. The matrix $(\ell_t(p_s))$ is triangular with ones on the diagonal, so $\ell_1,\dots,\ell_r$ is a basis of $V$. Now set the twins of $p_1,\dots,p_r$ to $1$ and all variables outside the blocks $i_1,\dots,i_r$ to $1$, and then determine $p_r,p_{r-1},\dots,p_1$ in this order from the equations of $\ell_r,\ell_{r-1},\dots,\ell_1$ (the equation of $\ell_t$ contains $p_t$, possibly some of $p_{t+1},\dots,p_r$, and otherwise only variables already set). The resulting $z$ lies in $U$, and every block contains a variable equal to~$1$. (The second condition in the proof in \cite{AFS} is written for both variables of the earlier blocks; the construction there, and the argument above, use it only for the earlier pivots. Since the twins are set to~$1$ before the pivots are determined, this is enough.)
+\end{proof}
+
+\subsection{Certificates of large minimum weight cover every point with few zero blocks}
+
+\begin{lemma}{2.2}
+Let $A\subseteq\F^{2n}$ be a nonempty affine subspace, $R$ its row space, $r=\dim R\ge1$, and $W$ the minimum weight of $R$. Let $k\ge r$. If $x_0\in\{0,1\}^n$ satisfies
+\[
+2\cdot|Z(x_0)|\le W-k,
+\]
+then there is $z\in A$ with $\OR^n(z)=x_0$.
+\end{lemma}
+
+\begin{proof}
+Since $r\le k$, we have $2|Z(x_0)|\le W-r$. Write $A=\{z:Bz=d\}$ with $B$ an $r\times 2n$ matrix of rank $r$ whose row space is $R$. Let $T$ be the set of the $2|Z(x_0)|$ variables in the blocks of $Z(x_0)$, and $T^c$ its complement. For every nonzero $u\in\F^r$, the vector $u^TB$ has weight at least $W$, and its part on $T$ has weight at most $|T|$, so its part on $T^c$ has weight at least $W-|T|\ge r\ge1$. Hence the matrix $B_{T^c}$ (the columns of $B$ in $T^c$) has rank $r$, the system $B_{T^c}w=d$ has a nonempty solution set $A_T\subseteq\F^{T^c}$, and the row space of $A_T$ has dimension $r$ and minimum weight at least $W-|T|\ge r$ (setting the variables of $T$ to $0$ does not change the right-hand side $d$; in particular $T^c$ is not empty). By Lemma~2.1, applied on the blocks outside $Z(x_0)$, there is $w\in A_T$ such that every block outside $Z(x_0)$ contains a variable equal to~$1$. Let $z$ be $0$ on $T$ and $w$ on $T^c$. Then $Bz=B_{T^c}w=d$, so $z\in A$, and $\OR^n(z)=x_0$.
+\end{proof}
+
+\begin{remarkn}
+If the row space is zero then $A=\F^{2n}$ and the conclusion holds for every $x_0$; the hypothesis $r\ge1$ is only needed for $W$ to be defined.
+\end{remarkn}
+
+\subsection{Every affine subspace of small codimension contains a point with few zero blocks}
+
+\begin{lemma}{2.3}
+Let $A'\subseteq\F^{2n}$ be a nonempty affine subspace of codimension $r$ ($0\le r\le 2n$). Then there is $z'\in A'$ with $|Z(\OR^n(z'))|\le\lfloor r/2\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Bring a system defining $A'$ to reduced row echelon form. There are exactly $r$ pivot variables, and each pivot variable is an affine function of the $2n-r$ free variables. Set all free variables to~$1$; this determines the pivot variables and gives a point $z'\in A'$. A block that contains a free variable has OR equal to~$1$. A block with OR equal to~$0$ therefore consists of two pivot variables, and there are at most $\lfloor r/2\rfloor$ such blocks.
+\end{proof}
+
+\subsection{A linear bound on the minimum weight}
+
+\begin{lemma}{2.4}[replacing {\cite[Lemma~5.9]{AFS}}]
+Let $f\colon\{0,1\}^n\to\{0,1\}$ and $b\in\{0,1\}$. Suppose that $f\circ\OR$ has a parity certificate $A$ of size $k$ and minimum weight $W$ that certifies $b$, and a parity certificate $A'$ of size $k'$ that certifies $\neg b$. Then
+\[
+W\le k+2\lfloor k'/2\rfloor-1\le k+k'-1.
+\]
+\end{lemma}
+
+\begin{proof}
+The affine subspaces of $A$ and $A'$ are nonempty, and they are disjoint, because $f\circ\OR$ equals $b$ on one and $\neg b$ on the other. So neither is the whole space: the row spaces have dimensions $r\ge1$ and $r'\ge1$, with $r\le k$ and $r'\le k'$, and $W$ is defined. By Lemma~2.3 there is a point $z'$ of $A'$ with $|Z(\OR^n(z'))|\le\lfloor r'/2\rfloor\le\lfloor k'/2\rfloor$; for this point $f(\OR^n(z'))=\neg b$. Suppose that $W\ge k+2\lfloor k'/2\rfloor$. Then $2|Z(\OR^n(z'))|\le W-k$, and by Lemma~2.2 there is a point $z$ of $A$ with $\OR^n(z)=\OR^n(z')$. Then $b=f(\OR^n(z))=f(\OR^n(z'))=\neg b$, a contradiction.
+\end{proof}
+
+In the notation of \cite[Lemma~5.9]{AFS} ($C'$ of size $k'$ certifying $b$, $C''$ of size $k''$ certifying the opposite value) the statement reads: the minimum weight of $C'$ is at most $k'+2\lfloor k''/2\rfloor-1$. The proof gives the slightly stronger bound $W\le r+2\lfloor r'/2\rfloor-1$ in terms of the dimensions of the row spaces.
+
+\section{Proof of Theorem 1}\label{sec:thm1}
+
+We repeat the proof of \cite[Theorem~5.7]{AFS}; the minimum weight lemma and its use are unchanged, and only the bound on the minimum weight and the value of $K$ differ.
+
+We use \cite[Lemma~5.10]{AFS} (which is \cite[Lemma~5.3]{AFS} for $g=\OR$), restated: suppose that $f\circ\OR$ has a parity certificate of size at most $k$ at an input $z$, let $K$ be a parameter, and suppose that $C(f,\OR^n(z))>k\cdot K$. Then there is a blockwise partial assignment $\sigma$ to the inputs of $f\circ\OR$, consistent with $z$, and a number $k'\le k$, such that $(f\circ\OR)|_\sigma$ has a parity certificate of size $k'$ at $z|_\sigma$ whose minimum weight is at least $K$, and $C(f|_{\OR^n(\sigma)},\OR^n(z)|_{\OR^n(\sigma)})>k'K$.
+
+\begin{proof}[Proof of Theorem~1]
+Let $F:=f\circ\OR$ and $k:=\Cx(F)$. If $k=0$ then $F$ is constant; since OR is surjective, $f$ is constant and $C(f)=0$. Let $k\ge1$ and $K:=2k$. Suppose, for contradiction, that $C(f,x_0)>kK$ for some $x_0\in\{0,1\}^n$. Choose $z$ with $\OR^n(z)=x_0$. By the definition of $k$, $F$ has a parity certificate at $z$ of size at most $k$. By \cite[Lemma~5.10]{AFS} there are a blockwise partial assignment $\sigma$ consistent with $z$ and a number $k''\le k$ such that, with $\tau:=\OR^n(\sigma)$,
+\begin{enumerate}
+\item[(1)] $F|_\sigma=(f|_\tau)\circ\OR$ has a parity certificate $A$ at $z|_\sigma$ of size $k''$ and minimum weight at least $K$;
+\item[(2)] $C(f|_\tau,x_0|_\tau)>k''K\ge0$.
+\end{enumerate}
+By (2), $f|_\tau$ is not constant. In particular the affine subspace of $A$ is not the whole space, so its row space is nonzero and $k''\ge1$. Let $b:=f(x_0)$; the certificate $A$ certifies $b$. Since $f|_\tau$ is not constant, there is an input $w$ of $F|_\sigma$ with $(F|_\sigma)(w)=\neg b$. Let $\tilde w\in\{0,1\}^{2n}$ be the input that agrees with $\sigma$ on the blocks set by $\sigma$ and with $w$ elsewhere; then $F(\tilde w)=\neg b$, and $F$ has a parity certificate at $\tilde w$ of size at most $k$. Substituting the values of $\sigma$ into its linear forms (and discarding forms that become constant) yields a set $A'$ of at most $k$ linear forms in the remaining variables; its affine subspace contains $w$, and $F|_\sigma$ equals $\neg b$ on it. So $A'$ is a parity certificate for $F|_\sigma$ of size at most $k$ that certifies $\neg b$. (This is the fact, used in \cite{AFS}, that restriction does not increase $\Cx$.)
+
+Applying Lemma~2.4 to the function $f|_\tau$ and the certificates $A$ and $A'$, we get
+\[
+2k=K\le W(A)\le k''+2\lfloor k/2\rfloor-1\le 2k-1,
+\]
+a contradiction. Hence $C(f,x_0)\le kK=2k^2$ for every $x_0$.
+\end{proof}
+
+\section{Proof of Theorem 2 and of the corollaries; remarks; complements on gadgets}\label{sec:thm2}
+
+\subsection{Proof of Theorem 2}
+
+(a) Let $F:=f\circ\OR$. We maintain a pair $(\sigma,A)$: a blockwise partial assignment $\sigma$ consistent with $z$, and a set $A$ of linear forms in the variables not set by $\sigma$ that is a parity certificate for $F|_\sigma=(f|_\tau)\circ\OR$ at $z|_\sigma$, where $\tau:=\OR^n(\sigma)$. Let $j$ denote the number of forms in $A$. Initially $\sigma$ is empty and $A$ is a parity certificate for $F$ at $z$ of size $k_b$. We repeat the following step.
+
+If $f|_\tau$ is constant, stop. Otherwise the row space of $A$ is not zero (if it were, $F|_\sigma$ would be constant, and then $f|_\tau$ would be constant because OR is surjective), so $j\ge1$. As in Section~\ref{sec:thm1}, there is an input $w$ with $(F|_\sigma)(w)=\neg b$, the input $\tilde w$ obtained by adding the values of $\sigma$ satisfies $F(\tilde w)=\neg b$, hence $\Cx(F,\tilde w)\le k_{\neg b}$, and substituting $\sigma$ gives a parity certificate for $F|_\sigma$ at $w$ of size at most $k_{\neg b}$ that certifies $\neg b$. By Lemma~2.4,
+\[
+W(A)\le j+2\lfloor k_{\neg b}/2\rfloor-1.
+\]
+Take a vector $v$ of weight $W(A)$ in the row space of $A$. By one invertible row operation, replace one form of $A$ by $v$ (this changes neither the affine subspace nor the number of forms). Add to $\sigma$ all blocks that meet the support of $v$, at most $W(A)$ of them, with the values of $z$. After the substitution the equation of $v$ is constant and is satisfied ($z$ satisfies it), so it can be discarded; the remaining at most $j-1$ forms, with the new values substituted, form a parity certificate for the new restriction at the restricted $z$.
+
+The number $j$ decreases strictly in every step, and each term $j+2\lfloor k_{\neg b}/2\rfloor-1$ with $j\ge1$ and $k_{\neg b}\ge1$ is nonnegative. Hence the procedure stops, at the latest when $j=0$, and the total number of blocks added to $\sigma$ is at most $\sum_{j=1}^{k_b}(j+2\lfloor k_{\neg b}/2\rfloor-1)$. When it stops, $f|_\tau$ is constant, equal to $b$; the coordinates set by $\tau$, which carry the values of $x_0$, form a certificate for $f$ at $x_0$. This proves the inequality; the closed form and the last inequality are arithmetic ($2\lfloor k_{\neg b}/2\rfloor\le k_{\neg b}$).
+
+(b) If $f$ is constant, both sides are $0$. Otherwise, for every $x_0$ we have $k_b\le k$ and $k_{\neg b}\le k$; the bound of (a) is nondecreasing in $k_b$ and in $k_{\neg b}$, so $C(f,x_0)\le k(k+1)/2+k(2\lfloor k/2\rfloor-1)\le k(k+1)/2+k(k-1)=(3k^2-k)/2$. \qed
+
+\subsection{Proof of Corollary 3}
+
+By Theorem~2(b), $C(f)=O(\Cx(f\circ\OR)^2)$ for every $f$, which is the conclusion of \cite[Proposition~5.6]{AFS}. For $f_m$ of \cite[Theorem~5.5]{AFS}, $C(f_m)=m^2$ and $\Cx(f_m\circ\OR)\le2m$, so $C(f_m)\ge\Cx(f_m\circ\OR)^2/4$; a bound of the form $C(f)\le c\cdot\Cx(f\circ\OR)^{2-\varepsilon}$ with constants $c$ and $\varepsilon>0$ would give $m^2\le c\cdot(2m)^{2-\varepsilon}$, which fails for large $m$. The two constants are $1/4$ (from these functions) and $3/2$ (from Theorem~2(b)). \qed
+
+\subsection{Proof of Corollary 4}
+
+Recall from \cite[Section~5.4]{AFS}: $g\colon\{0,1\}^m\to\{0,1\}$ affinely projects to $h\colon\{0,1\}^p\to\{0,1\}$ if there are affine functions $\ell_1,\dots,\ell_m\colon\F^p\to\F$ with $g(\ell_1(u),\dots,\ell_m(u))=h(u)$.
+
+Suppose that $g$ affinely projects to OR, and let $\Phi\colon\F^2\to\F^m$ be the affine map $(\ell_1,\dots,\ell_m)$, so that $g\circ\Phi=\OR$. Let $\Phi^n\colon\F^{2n}\to\F^{mn}$ apply $\Phi$ in every block. Then $(f\circ\OR)(u)=(f\circ g)(\Phi^n(u))$. Given $u_0$, take a parity certificate for $f\circ g$ at $\Phi^n(u_0)$ of size at most $\Cx(f\circ g)$. For each of its linear forms $\psi$, the function $\psi\circ\Phi^n$ is affine; let $\psi'$ be its linear part. The forms $\psi'$ define an affine subspace through $u_0$ that $\Phi^n$ maps into the affine subspace of the certificate, so $f\circ\OR$ is constant on it. Hence $\Cx(f\circ\OR)\le\Cx(f\circ g)$, and Theorem~2(b) gives $C(f)\le\frac32\Cx(f\circ g)^2$.
+
+Suppose that $g$ affinely projects to AND, $g\circ\Phi=\AND$. Let $f^\dagger(x_1,\dots,x_n):=f(\neg x_1,\dots,\neg x_n)$; then $C(f^\dagger)=C(f)$. Let $\Psi(u_1,u_2):=\Phi(u_1\oplus1,u_2\oplus1)$, an affine map. Since $\neg\OR(u_1,u_2)=\AND(u_1\oplus1,u_2\oplus1)$, we get $(f^\dagger\circ\OR)(u)=(f\circ g)(\Psi^n(u))$, and as before $\Cx(f^\dagger\circ\OR)\le\Cx(f\circ g)$. Therefore $C(f)=C(f^\dagger)\le\frac32\Cx(f^\dagger\circ\OR)^2\le\frac32\Cx(f\circ g)^2$. \qed
+
+\subsection{Remarks}
+
+\begin{remark}{4.1}[comparison with the proof of {\cite[Lemma~5.9]{AFS}}]
+The proof in \cite{AFS} is by induction on the size $k''$ of the certificate $C''$ for the opposite value. In the induction step, a constraint of $C''$ of weight at most $k''$ is satisfied by a partial assignment, which is completed to a blockwise partial assignment $\tau$ of at most $2k''$ variables; \cite[Lemma~5.4]{AFS} is used to see that $\tau$ does not contradict $C'$; and the induction hypothesis is applied to the restricted certificates. Each of the up to $k''$ steps costs up to $2k''$ in the minimum weight of $C'$, which gives the term $2(k'')^2$. In the proof of Lemma~2.4 the induction is replaced by a single choice of a point: the certificate for the opposite value is not processed at all; we only take one of its points with at most $\lfloor k''/2\rfloor$ zero blocks (Lemma~2.3), fix exactly those zero blocks to~$0$ in the other certificate, and apply the covering lemma once (this is Lemma~2.2). The cost in minimum weight is $2\lfloor k''/2\rfloor$.
+\end{remark}
+
+\begin{remark}{4.2}[equality in the lemmas]
+The lemmas cannot be improved in the stated form.
+\begin{itemize}
+\item Lemma~2.2: for $n=1$ and $A=\{z_{1,1}\oplus z_{1,2}=1\}$ we have $r=1$, $W=2$, and $x_0=(0)$ is not covered; the condition $2|Z(x_0)|\le W-r+1$ would allow it.
+\item Lemma~2.3: for every $n$ and $0\le r\le2n$, the subspace obtained by setting both variables of $\lfloor r/2\rfloor$ blocks to~$0$, and, if $r$ is odd, one further variable to~$0$, has codimension $r$, and each of its points has at least $\lfloor r/2\rfloor$ zero blocks.
+\item Lemma~2.4: let $f=\OR_n$, so that $f\circ\OR$ is the OR of $2n$ variables. The single equation ``the sum of all $2n$ variables equals~$1$'' is a parity certificate of size $k=1$ and minimum weight $W=2n$ certifying~$1$, and the $2n$ equations ``$z_{i,j}=0$'' form a parity certificate of size $k'=2n$ certifying~$0$. Here $W=2n=k+2\lfloor k'/2\rfloor-1$.
+\item Theorem~2(a): for $f=\OR_1$ (the identity on one bit) and $x_0=0$ we have $k_0=2$, $k_1=1$, and $C(f,x_0)$ and the sum in Theorem~2(a) are both equal to~$1$ (the last expression in Theorem~2(a) is equal to~$3$).
+\end{itemize}
+These examples concern the individual steps. They do not determine the constant in Theorem~1 or Theorem~2(b).
+\end{remark}
+
+\begin{remark}{4.3}[computations]
+The accompanying script \texttt{verify.py} checks Lemmas~2.2--2.4 on all affine subspaces of $\F^{2n}$ for $n\le3$, and Theorem~2(a) on all non-constant functions with $n\le3$ (all inputs $x_0$ and all lifts $z$). No violation is found, and in each case the version relaxed by~$1$ has violations. Such computations say nothing about Theorem~1 or Theorem~2(b) themselves: a non-constant $f$ has $\Cx(f\circ\OR)\ge2$ (by Lemma~2.3, the affine subspace of a parity certificate of size~$1$ contains a point $z$ with $\OR^n(z)=(1,\dots,1)$, so certificates of size~$1$ cannot exist for both values), hence $2k^2\ge8\ge n\ge C(f)$ whenever $n\le8$, and $(3k^2-k)/2\ge5\ge C(f)$ whenever $n\le5$. The support for Theorems~1 and~2(b) is the written proof.
+\end{remark}
+
+\begin{remark}{4.4}[what is not obtained]
+\begin{itemize}
+\item Decision tree depth. We do not obtain the hypothesis of \cite[Proposition~5.6]{AFS} ($\DT_\oplus(f\circ\OR)=\Theta(\DT(f))$), nor any linear relation between $\DT(f)$ and $\DT_\oplus(f\circ\OR)$. Only the conclusion of that proposition is obtained.
+\item Relations. Lemmas~2.2 and~2.3 do not involve $f$, but the proof of Lemma~2.4 uses that the set of inputs with the opposite value contains an affine subspace of small codimension (a parity certificate for the opposite value). We make no statement about search problems.
+\item A product form. The bound of Theorem~2(a) contains the term $k_b(k_b+1)/2$; we do not obtain a bound of the form $C(f,x_0)=O(k_b\cdot k_{\neg b})$.
+\item Gadgets. A quadratic gap is not obtained for every gadget covered by Corollary~4. For AND/OR gadgets the bound is linear: Proposition~4.6 below gives $C(f)\le\Cx(f\circ g)$, by the elimination of the proof of \cite[Theorem~5.12]{AFS} applied to certificates. For the gadgets that the proof of \cite[Theorem~5.15]{AFS} places in case~(ii), the exponent~$2$ is attained: Proposition~4.7 below adapts the functions of \cite[Theorem~5.5]{AFS}.
+\end{itemize}
+\end{remark}
+
+\begin{remark}{4.5}[on the proof of {\cite[Theorem~5.5(ii)]{AFS}}]
+In that proof, a $0$-input is certified through a row of Hamming weight~$1$, and the text says that this can be done using $m$ constraints. A row of weight~$1$ can be certified by $2m-1$ parity constraints (one variable of the nonzero entry equal to~$1$ and the other $2(m-1)$ variables of the row equal to~$0$), which suffices for~(ii). By Lemma~2.3, every parity certificate of $f\circ\OR$ certifying~$0$ has size at least $2m-2$, so $m$ constraints do not suffice when $m\ge3$ (and a direct check shows that they do not suffice for $m=2$ either). Neither the bound $\Cx(f\circ\OR)\le2m$ nor Corollary~3 is affected.
+\end{remark}
+
+\subsection{Gadgets: two complements}
+
+The two propositions below complete the picture for the gadgets covered by Corollary~4. Both are direct adaptations of arguments of \cite{AFS}, and we do not claim novelty for them: the proof of Proposition~4.6 is the elimination in the proof of \cite[Theorem~5.12]{AFS} (which follows the simulation of \cite{CMSS}), transferred from parity decision trees to parity certificates, and the proof of Proposition~4.7 is the construction of the certificates in the proof of \cite[Theorem~5.5]{AFS}, transferred from OR to a disjunction of affine forms.
+
+Recall from \cite[Section~5.4]{AFS} that a gadget is AND/OR if it affinely projects to both binary AND and binary OR.
+
+\begin{proposition}{4.6}
+Let $g\colon\{0,1\}^m\to\{0,1\}$ be an AND/OR gadget. Then $C(f)\le\Cx(f\circ g)$ for every $f\colon\{0,1\}^n\to\{0,1\}$.
+\end{proposition}
+
+\begin{proof}
+Let $x_0$ be a point with $C(f,x_0)=C(f)$. Put $h_0:=\AND$ and $h_1:=\OR$, and for each block $i$ choose an affine map $\Phi_i\colon\F^2\to\F^m$ with $g\circ\Phi_i=h_{(x_0)_i}$. For $u=(u_1,\dots,u_n)$ with $u_i\in\F^2$ let
+\[
+F'(u):=f\bigl(h_{(x_0)_1}(u_1),\dots,h_{(x_0)_n}(u_n)\bigr)=(f\circ g)\bigl(\Phi_1(u_1),\dots,\Phi_n(u_n)\bigr).
+\]
+By the pull-back argument of the proof of Corollary~4 (with $\Phi_i$ in block $i$), $\Cx(F',u)\le\Cx(f\circ g)$ for every $u$. Let $u_0$ be the point whose two variables in block $i$ are both equal to $(x_0)_i$; the block values of $F'$ at $u_0$ are $x_0$. Take a parity certificate $S$ for $F'$ at $u_0$, with $s$ linear forms.
+
+We process the equations of $S$ one at a time. During the process we keep a set $E$ of eliminated blocks and, for each $i\in E$, a \emph{stopper} variable of block $i$, fixed to the value $(x_0)_i$, and a \emph{pivot} variable of block $i$, expressed as an affine function of the remaining variables. The invariant is that $u_0$ satisfies all fixings and expressions (the value of a stopper is its value at $u_0$, and the expression of a pivot is obtained from an equation that $u_0$ satisfies). To process the $t$-th equation, substitute the current fixings and expressions into it. If no remaining variable occurs in it, it holds automatically, because $u_0$ satisfies it; we skip it. Otherwise choose a variable $v$ that occurs in it; $v$ belongs to a block $i\notin E$ (both variables of a block that has not been eliminated are still present). Fix the twin of $v$, as the stopper, to $(x_0)_i$ (this substitution does not change the coefficient of $v$), express $v$ from the equation as the pivot, and add $i$ to $E$. After all $s$ equations have been processed, $|E|\le s$.
+
+Now give arbitrary values to the variables of the blocks outside $E$, set the stoppers to their values, and compute the pivots from their expressions in the reverse order of elimination. The result is a point of the affine subspace of $S$: each equation either was used to define a pivot, or became constant after the substitution and holds with the same value as at $u_0$. In a block $i\in E$ the stopper forces the block value $(x_0)_i$ (a variable equal to~$0$ forces AND to~$0$, and a variable equal to~$1$ forces OR to~$1$). In the blocks outside $E$ the block values can be chosen freely, because AND and OR are surjective. Hence for every $x'$ that agrees with $x_0$ on $E$ there is a point of the affine subspace of $S$ at which $F'$ takes the value $f(x')$; since $F'$ is constant on this subspace, $f(x')=f(x_0)$. So $E$ is a certificate for $f$ at $x_0$, and $C(f)=C(f,x_0)\le|E|\le s$. As $S$ was an arbitrary parity certificate for $F'$ at $u_0$, we get $C(f)\le\Cx(F',u_0)\le\Cx(f\circ g)$.
+\end{proof}
+
+\begin{proposition}{4.7}
+Let $g$ be a disjunction of $d\ge2$ affine forms that is not affine. Then $\Cx(f_m\circ g)\le\max(2,d)\cdot m$ for the functions $f_m$ of \cite[Theorem~5.5]{AFS}; for a conjunction of $d\ge2$ affine forms that is not affine, the same holds for $f_m^\dagger(x):=f_m(\neg x)$. In both cases the function has certificate complexity $m^2$, which is at least $\Cx^2/\max(2,d)^2$, where $\Cx$ denotes the parity certificate complexity of its composition with $g$.
+\end{proposition}
+
+\begin{proof}
+Let $g=L_1\vee\dots\vee L_d$ with affine forms $L_s$. An input of $f_m\circ g$ is an $m\times m$ matrix of blocks, and the entry of the matrix in a block is the value of $g$ on that block. Consider a row of the input.
+\begin{itemize}
+\item If all entries of the row are~$0$ (all $L_s$ vanish on every block of the row), the $d$ equations ``the sum of $L_s$ over the $m$ blocks of the row equals~$0$'' ($s=1,\dots,d$) certify that the row does not have Hamming weight~$1$: if it had weight~$1$, then on the block of the nonzero entry some $L_s$ would be~$1$, on the other blocks all forms would be~$0$, and the sum for this $s$ would be~$1$.
+\item If the row has weight at least~$2$, take two entries equal to~$1$ and, for each of them, one form $L_s$ with value~$1$ on its block ($2$ equations).
+\item If the row has weight~$1$, take one form with value~$1$ on the block of the nonzero entry and all $d$ forms, with value~$0$, on the other $m-1$ blocks ($d(m-1)+1$ equations); this certifies that the row has weight exactly~$1$.
+\end{itemize}
+The value of $f_m$ depends only on whether some row has weight~$1$. For a $1$-input, the certificates of all rows together have at most $\max(2,d)\cdot m$ equations; for a $0$-input, one row of weight~$1$ is certified with at most $d(m-1)+1$ equations. Hence $\Cx(f_m\circ g)\le\max(2,d)\cdot m$, and $C(f_m)=m^2$ by \cite[Theorem~5.5]{AFS}. If $g$ is a conjunction of affine forms, then $\neg g$ is the disjunction of the forms $L_s\oplus1$, and $f_m^\dagger\circ g=f_m\circ(\neg g)$ with $C(f_m^\dagger)=m^2$.
+\end{proof}
+
+By \cite[Lemma~5.14]{AFS}, every gadget that the proof of \cite[Theorem~5.15]{AFS} places in case~(ii) is a non-affine disjunction or conjunction of affine forms (so $d\ge2$). Together with Corollary~4, the exponent is therefore~$2$ from both sides for each of these gadgets, with constants depending on $g$. For $g=\OR$ ($d=2$) the bound of Proposition~4.7 is the $2m$ of \cite[Theorem~5.5]{AFS}. The accompanying \texttt{verify.py} checks small cases of both propositions (Proposition~4.6 for the AND/OR gadget $\mathrm{MAJ}_3$ and all $f$ with $n\le2$; the certificates of Proposition~4.7 for several gadgets with $m=2$).
+
+\section{Questions}
+
+\begin{enumerate}
+\item The constant. Determine the smallest constant $c$ such that $C(f)\le c\cdot\Cx(f\circ\OR)^2$ for every $f$. By Corollary~3, the supremum of $C(f)/\Cx(f\circ\OR)^2$ over non-constant $f$ lies between $1/4$ and $3/2$.
+\item Decision tree depth. Is $\DT(f)=O(\DT_\oplus(f\circ\OR))$ (the hypothesis of \cite[Proposition~5.6]{AFS})? Can Lemmas~2.2 and~2.3 be applied to the leaves of a parity decision tree?
+\item Relations. Does a quadratic bound hold for search problems lifted with the OR gadget? The step that fails in the present proof is described in Remark~4.4.
+\item A product form. Is $C(f,x_0)=O(k_b\cdot k_{\neg b})$ in the notation of Theorem~2(a)?
+\end{enumerate}

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+type: software
+title: "A quadratic bound for lifting certificate complexity to parity certificate complexity with the OR gadget"
+abstract: >-
+  For every Boolean function f, C(f) <= 2 * C_xor(f o OR)^2, and more
+  precisely C(f) <= (3k^2 - k)/2 with k = C_xor(f o OR), where C is
+  certificate complexity, C_xor is parity certificate complexity and OR is
+  the binary OR gadget. The quadratic bound asked in Question 5.11 of
+  Alekseev, Filmus and Smal, "Lifting dichotomies", holds with constant 2
+  (finer constant 3/2). The proof replaces one lemma (Lemma 5.9) of their
+  cubic upper bound by a linear bound on the minimum weight. With their
+  separation, the exponent 2 cannot be lowered. The same upper bound with
+  constant 3/2 holds for every gadget that affinely projects to binary OR
+  or AND. Proofs on paper only (no formalization); developed with AI
+  assistance and checked by AI models of two families; not peer-reviewed.
+authors:
+  - given-names: Yuki
+    family-names: Obuchi
+version: 1.0.0
+date-released: 2026-12-08
+repository-code: "https://github.com/ObuchiYuki/or-lifting-parity-certificate"
+url: "https://github.com/ObuchiYuki/or-lifting-parity-certificate"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - certificate complexity
+  - parity certificate complexity
+  - lifting
+  - OR gadget
+  - parity decision trees
