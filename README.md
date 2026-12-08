@@ -3,9 +3,11 @@
 **For every Boolean function f, C(f) ≤ 2 · C⊕(f ∘ OR)², and more precisely C(f) ≤ (3k² − k)/2 with k = C⊕(f ∘ OR). The quadratic bound asked in Question 5.11 of Alekseev–Filmus–Smal, "Lifting dichotomies", holds with constant 2 (finer constant 3/2).**
 
 [![verify](https://github.com/ObuchiYuki/or-lifting-parity-certificate/actions/workflows/verify.yml/badge.svg)](https://github.com/ObuchiYuki/or-lifting-parity-certificate/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24970472.svg)](https://doi.org/10.5281/zenodo.24970472)
 
 **Author:** Yuki Obuchi  
 **First published:** 2026-12-08  
+**DOI:** [10.5281/zenodo.24970472](https://doi.org/10.5281/zenodo.24970472) (all versions)  
 **Status:** research note (not peer-reviewed). The proofs are on paper only ([PROOF.md](PROOF.md)); there is no Lean formalization. [verify.py](verify.py) checks small instances by brute force.
 
 ## Setting
@@ -82,7 +84,7 @@ python3 verify.py --deep   # adds m = 3 checks on samples, about 1 minute
 
 Use GitHub's "Cite this repository" button, or see [CITATION.cff](CITATION.cff).
 
-> Yuki Obuchi. *A quadratic bound for lifting certificate complexity to parity certificate complexity with the OR gadget.* Research note, 2026. https://github.com/ObuchiYuki/or-lifting-parity-certificate
+> Yuki Obuchi. *A quadratic bound for lifting certificate complexity to parity certificate complexity with the OR gadget.* Research note, 2026. Zenodo. https://doi.org/10.5281/zenodo.24970472. https://github.com/ObuchiYuki/or-lifting-parity-certificate
 
 ## Acknowledgments
 
